@@ -74,8 +74,9 @@ export function RecepientField({
             name="toRandom"
             checked={toRandom}
             onChange={(event) => {
-                setToRandom(event.target.checked);
                 setRecepient('random')
+                onRecipientChange("random")
+                setToRandom(event.target.checked);
             }}
             />
             <span className="toggle-control" aria-hidden="true" />
