@@ -45,6 +45,52 @@
   margin-top: 28px;
 }
 
+.flying-pigeon {
+  position: fixed;
+  z-index: 5;
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    left 1.5s ease-in-out,
+    top 1.5s ease-in-out,
+    transform 0.25s ease,
+    opacity 0.55s ease;
+}
+
+.flying-pigeon:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.flying-pigeon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  animation: pigeon-wingbeat 0.38s ease-in-out infinite alternate;
+}
+
+.flying-pigeon.fading {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.flying-pigeon:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
 button {
   border: none;
   border-radius: 14px;
@@ -76,6 +122,101 @@ button:hover {
 .send-panel {
   width: min(100%, 560px);
   text-align: left;
+}
+
+.history-panel {
+  width: min(100%, 560px);
+  text-align: left;
+}
+
+.history-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.history-header h1 {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.history-header .back-button {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: center;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.history-refresh-button {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  align-self: center;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  box-shadow: none;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.history-refresh-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.history-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(8, 12, 22, 0.4);
+}
+
+.history-tabs button {
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(245, 247, 255, 0.75);
+  box-shadow: none;
+  text-transform: capitalize;
+}
+
+.history-tabs button:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.history-tabs button.active {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.9);
+  color: #111827;
+}
+
+.history-content {
+  min-height: 140px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(8, 12, 22, 0.3);
+  text-align: center;
 }
 
 .send-header {
@@ -343,8 +484,26 @@ button:hover {
   }
 }
 
+@keyframes pigeon-wingbeat {
+  from {
+    transform: translateY(2px) rotate(-3deg) scaleY(0.96);
+  }
+  to {
+    transform: translateY(-3px) rotate(3deg) scaleY(1.02);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .send-loading-spinner {
+    animation: none;
+  }
+
+  .flying-pigeon,
+  .flying-pigeon.fading {
+    transition-duration: 0.01ms;
+  }
+
+  .flying-pigeon img {
     animation: none;
   }
 }

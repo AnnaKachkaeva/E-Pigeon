@@ -8,13 +8,6 @@ type SendProps = {
   onBack: () => void;
 };
 
-function sendPigeon(isAuthenticated: Boolean, selectedPigeon: number | null, recepient: String, message: String) {
-  console.log("Send tapped, isAuthenticated:", isAuthenticated == true)
-  console.log("selectedPigeon:", selectedPigeon)
-  console.log("recepient:", recepient)
-  console.log("message:", message)
-}
-
 type SendStatus = "ready" | "loading" | "sent_ok";
 
 function Send({ onBack }: SendProps) {
@@ -36,21 +29,16 @@ function Send({ onBack }: SendProps) {
       setSendError("Please authenticate before sending.");
       return;
     }
-    console.log("!!!! isAuthenticated")
     if (selectedPigeon === null) {
       setSendError("Choose a pigeon first.");
       return;
     }
-    console.log("!!!! selectedPigeon - ok")
-    console.log("reccipientStatus", recipientStatus)
     if (recipientStatus != 'checked_ok') {
       setSendError("Enter a correct recipient or turn on To random.");
       return;
     }
-    console.log("!!!! reccipientStatus - ok")
     setPageStatus("loading");
     try {
-      console.log("!!!! start networkong, rec name:", recipientName)
       const response = await fetch(
         new URL("/messages", import.meta.env.VITE_AUTH_URL),
         {

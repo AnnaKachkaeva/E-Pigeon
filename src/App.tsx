@@ -4,23 +4,25 @@ import { useDispatch, useSelector } from "react-redux";
 import { login } from "./features/auth";
 import { store } from "./store/store";
 import Home from "./pages/home";
-import History from "./pages/history";
+import History from "./pages/inbox";
 import Send from "./pages/send";
 
-type Screen = "home" | "history" | "send";
+type Screen = "home" | "inbox" | "send";
 
 function App() {
   const [screen, setScreen] = useState<Screen>("home");
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const [unseenPigeons, setUnseenPigeons] = useState<Array<BigInteger>>([]);
+
   
   useEffect(() => {
     authenticate();
   }, []);
 
   const authenticate = async () => {
-    console.log("url", import.meta.env.VITE_AUTH_URL)
+    // console.log("url", import.meta.env.VITE_AUTH_URL)
     try {
       const initData = window.Telegram?.WebApp.initData;
       if (!initData) {
@@ -51,13 +53,16 @@ function App() {
           name: window.Telegram?.WebApp.initDataUnsafe.user?.username || 'default_name'
         } as any))
       }
+      if (data?.new_pigeons) {
+        setUnseenPigeons(data?.new_pigeons)
+      }
     } catch (err) {
       console.error("Auth error:", err);
     }
   };
 
   switch (screen) {
-    case "history":
+    case "inbox":
       return <History onBack={() => setScreen("home")} />;
     case "send":
       return <Send onBack={() => setScreen("home")} />;
@@ -66,7 +71,8 @@ function App() {
         <Home
           isAuthenticated={isAuthenticated}
           user={user}
-          onHistory={() => setScreen("history")}
+          unseenPigeons={unseenPigeons}
+          onHistory={() => setScreen("inbox")}
           onSend={() => setScreen("send")}
         />
       );
