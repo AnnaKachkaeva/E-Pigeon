@@ -4,7 +4,7 @@ type HistoryProps = {
   onBack: () => void;
 };
 
-type PageStatus = "ready" | "loading";
+type PageStatus = "ready" | "loading" | "sent_ok";
 
 const mock_messages = {
   "messages": [

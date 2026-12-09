@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import defaultPigeon from "../assets/pigeons/default.png";
+import { Message } from "./message";
 
 type BirdPosition = {
   left: number;
@@ -20,7 +21,16 @@ function getRandomPosition(): BirdPosition {
   };
 }
 
-export function WonderingPigeon({messageId}: {messageId: BigInteger}) {
+type PigeonProps = {
+  onPigeonTap: (message: Message) => void;
+  message: Message;
+};
+
+export function WonderingPigeon({
+    onPigeonTap,
+    message
+}: PigeonProps
+) {
   const [position, setPosition] = useState(getRandomPosition);
   const [direction, setDirection] = useState(1);
   const [phase, setPhase] = useState<BirdPhase>("wandering");
@@ -49,6 +59,8 @@ export function WonderingPigeon({messageId}: {messageId: BigInteger}) {
   function flyAway() {
     if (phase !== "wandering") return;
 
+    // send to db shown
+
     setPhase("to-corner");
     const cornerPosition = {
       left: 16,
@@ -56,14 +68,16 @@ export function WonderingPigeon({messageId}: {messageId: BigInteger}) {
     };
     currentPosition.current = cornerPosition;
     setDirection(1);
-    setPosition(cornerPosition);
+    setPosition(cornerPosition);    
 
     timeouts.current.push(
       window.setTimeout(() => {
         setPhase("fading");
         timeouts.current.push(
-          window.setTimeout(() => setPhase("gone"), 550),
+          window.setTimeout(() => setPhase("gone"), 250),
         );
+        onPigeonTap(message)
+        // prop back to home to show message
       }, 1500),
     );
   }

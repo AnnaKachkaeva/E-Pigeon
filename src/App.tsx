@@ -6,23 +6,33 @@ import { store } from "./store/store";
 import Home from "./pages/home";
 import History from "./pages/inbox";
 import Send from "./pages/send";
+import FullMessage, { Message } from "./pages/message";
 
-type Screen = "home" | "inbox" | "send";
+type Screen = "home" | "inbox" | "send" | "message";
 
 function App() {
   const [screen, setScreen] = useState<Screen>("home");
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
-  const [unseenPigeons, setUnseenPigeons] = useState<Array<BigInteger>>([]);
+  const [unseenPigeons, setUnseenPigeons] = useState<Array<Message>>([]);
+  const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
 
+  function openMessage(message: Message) {
+    setSelectedMessage(message);
+    setScreen("message");
+  }
   
   useEffect(() => {
     authenticate();
   }, []);
 
+  useEffect(() => {
+    console.log("selectedMessage:", selectedMessage);
+    setScreen("message")
+  }, [selectedMessage]);
+
   const authenticate = async () => {
-    // console.log("url", import.meta.env.VITE_AUTH_URL)
     try {
       const initData = window.Telegram?.WebApp.initData;
       if (!initData) {
@@ -66,6 +76,19 @@ function App() {
       return <History onBack={() => setScreen("home")} />;
     case "send":
       return <Send onBack={() => setScreen("home")} />;
+    case "message":
+      console.log("!!!! switch (screen) message")
+      if (selectedMessage) {
+        return (
+          <FullMessage
+            onBack={() => {
+              setSelectedMessage(null);
+              setScreen("home");
+            }}
+            message={selectedMessage}
+          />
+        );
+      }
     default:
       return (
         <Home
@@ -74,6 +97,7 @@ function App() {
           unseenPigeons={unseenPigeons}
           onHistory={() => setScreen("inbox")}
           onSend={() => setScreen("send")}
+          onPigeonTap={setSelectedMessage}
         />
       );
   }

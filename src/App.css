@@ -119,6 +119,19 @@ button:hover {
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
+.back-button-cross{
+  width: fit-content;
+  min-width: 0;
+  justify-self: end;
+  display: flex;
+  align-self: flex-end;
+  justify-content: right;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
 .send-panel {
   width: min(100%, 560px);
   text-align: left;
@@ -175,6 +188,24 @@ button:hover {
 .history-refresh-button:disabled {
   cursor: not-allowed;
   opacity: 0.65;
+}
+
+.full-message {
+  margin-top: 24px;
+  text-align: left;
+}
+
+.full-message-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.full-message-date {
+  display: block;
+  margin-top: 16px;
+  color: rgba(245, 247, 255, 0.68);
+  font-size: 0.875rem;
+  text-align: right;
 }
 
 .history-tabs {
