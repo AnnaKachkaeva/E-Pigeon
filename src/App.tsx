@@ -17,11 +17,6 @@ function App() {
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const [unseenPigeons, setUnseenPigeons] = useState<Array<Message>>([]);
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
-
-  function openMessage(message: Message) {
-    setSelectedMessage(message);
-    setScreen("message");
-  }
   
   useEffect(() => {
     authenticate();
@@ -50,8 +45,6 @@ function App() {
             t_id: window.Telegram?.WebApp.initDataUnsafe.user?.id,
           }),
       });
-      // console.log("username", window.Telegram?.WebApp.initDataUnsafe.user?.username)
-      // console.log("id", window.Telegram?.WebApp.initDataUnsafe.user?.id)
 
       if (!res.ok) { return; }
       const data = await res.json();
@@ -77,7 +70,6 @@ function App() {
     case "send":
       return <Send onBack={() => setScreen("home")} />;
     case "message":
-      console.log("!!!! switch (screen) message")
       if (selectedMessage) {
         return (
           <FullMessage

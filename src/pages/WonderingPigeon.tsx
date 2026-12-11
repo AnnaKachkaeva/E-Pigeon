@@ -7,7 +7,7 @@ type BirdPosition = {
   top: number;
 };
 
-type BirdPhase = "wandering" | "to-corner" | "fading" | "gone";
+type BirdPhase = "wandering" | "fading" | "gone";
 
 const PIGEON_SIZE = 72;
 
@@ -45,7 +45,7 @@ export function WonderingPigeon({
       setDirection(nextPosition.left < currentPosition.current.left ? 1 : -1);
       currentPosition.current = nextPosition;
       setPosition(nextPosition);
-    }, 2300);
+    }, 1900);
 
     return () => window.clearInterval(interval);
   }, [phase]);
@@ -56,19 +56,19 @@ export function WonderingPigeon({
     };
   }, []);
 
+  function setPigeonSeen() {
+    try {
+        const url = new URL("/free-pigeon", import.meta.env.VITE_AUTH_URL);
+        url.searchParams.set("message_id", String(message.message_id));
+        fetch(url, { method: "POST" });
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+
   function flyAway() {
     if (phase !== "wandering") return;
-
-    // send to db shown
-
-    setPhase("to-corner");
-    const cornerPosition = {
-      left: 16,
-      top: Math.max(16, window.innerHeight - PIGEON_SIZE - 16),
-    };
-    currentPosition.current = cornerPosition;
-    setDirection(1);
-    setPosition(cornerPosition);    
 
     timeouts.current.push(
       window.setTimeout(() => {
@@ -77,9 +77,10 @@ export function WonderingPigeon({
           window.setTimeout(() => setPhase("gone"), 250),
         );
         onPigeonTap(message)
-        // prop back to home to show message
-      }, 1500),
+      }, 200),
     );
+
+    setPigeonSeen()
   }
 
   if (phase === "gone") return null;
