@@ -8,6 +8,7 @@ type HomeProps = {
   onHistory: () => void;
   onSend: () => void;
   onPigeonTap: (message: Message) => void;
+  setUnseenPigeons: (message: Message[]) => void;
 };
 
 const mock_message: Message = {
@@ -24,7 +25,8 @@ function Home({
   unseenPigeons,
   onHistory,
   onSend,
-  onPigeonTap
+  onPigeonTap,
+  setUnseenPigeons
 }: HomeProps) {
   var showHomeContent = isAuthenticated || import.meta.env.VITE_ENV === "test" 
 
@@ -42,9 +44,9 @@ function Home({
         ) : (
           <h1>Authenticating...</h1>
         )}
-        {/* <WonderingPigeon message={mock_message} key={"123"} onPigeonTap={onPigeonTap}/> */}
+        {/* <WonderingPigeon message={mock_message} key={"123"} onPigeonTap={onPigeonTap} setUnseenPigeons={setUnseenPigeons}/> */}
         {unseenPigeons.map((pigeon) => (
-          <WonderingPigeon message={pigeon} key={pigeon.pigeon_id.toString()} onPigeonTap={onPigeonTap} />
+          <WonderingPigeon message={pigeon} key={pigeon.pigeon_id.toString()} onPigeonTap={onPigeonTap} setUnseenPigeons={setUnseenPigeons}/>
         ))}
       </div>
     </div>

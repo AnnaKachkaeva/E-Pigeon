@@ -22,13 +22,15 @@ function getRandomPosition(): BirdPosition {
 }
 
 type PigeonProps = {
+  setUnseenPigeons: (messages: Message[]) => void;
   onPigeonTap: (message: Message) => void;
   message: Message;
 };
 
 export function WonderingPigeon({
     onPigeonTap,
-    message
+    message,
+    setUnseenPigeons
 }: PigeonProps
 ) {
   const [position, setPosition] = useState(getRandomPosition);
@@ -56,11 +58,15 @@ export function WonderingPigeon({
     };
   }, []);
 
-  function setPigeonSeen() {
+  async function setPigeonSeen() {
     try {
-        const url = new URL("/free-pigeon", import.meta.env.VITE_AUTH_URL);
+        const url = new URL("/free_pigeon", import.meta.env.VITE_AUTH_URL);
         url.searchParams.set("message_id", String(message.message_id));
-        fetch(url, { method: "POST" });
+        url.searchParams.set("recipient_t_id", String( window.Telegram?.WebApp.initDataUnsafe.user?.id));
+        const respons = await fetch(url, { method: "GET" });
+
+        const res = await respons.json();
+        setUnseenPigeons(res.new_pigeons ?? [])
     } catch (error) {
       console.log(error)
     }

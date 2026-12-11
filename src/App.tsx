@@ -27,6 +27,10 @@ function App() {
     setScreen("message")
   }, [selectedMessage]);
 
+   useEffect(() => {
+    console.log("unseenPigeons:", unseenPigeons);
+  }, [unseenPigeons]);
+
   const authenticate = async () => {
     try {
       const initData = window.Telegram?.WebApp.initData;
@@ -90,6 +94,7 @@ function App() {
           onHistory={() => setScreen("inbox")}
           onSend={() => setScreen("send")}
           onPigeonTap={setSelectedMessage}
+          setUnseenPigeons={setUnseenPigeons}
         />
       );
   }
